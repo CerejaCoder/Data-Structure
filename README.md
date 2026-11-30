@@ -6,7 +6,7 @@ Implementação de estruturas de dados em **JavaScript**, desenvolvidas com o ob
 
 As implementações e os conceitos deste repositório foram desenvolvidos como parte dos meus estudos práticos a partir do livro:
 
-- **Learning JavaScript Data Structures and Algorithms** — *Loiane Groner* (Packt Publishing)
+* **Learning JavaScript Data Structures and Algorithms** — *Loiane Groner* (Packt Publishing)
 
 ## 📚 Estruturas implementadas
 
@@ -246,6 +246,53 @@ Operações disponíveis:
 
 ---
 
+### Binary Search Tree (BST)
+
+Uma **Binary Search Tree (Árvore Binária de Busca)** é uma estrutura hierárquica composta por nós (*nodes*), em que cada nó armazena uma chave (`key`) e referências para até dois filhos: `left` e `right`. A árvore mantém a seguinte invariante: para qualquer nó, todas as chaves da subárvore esquerda são **menores** e todas as chaves da subárvore direita são **maiores** que a chave do nó. Isso permite buscas, inserções e remoções eficientes.
+
+Esta implementação é recursiva, **ignora valores duplicados** e aceita uma função de comparação customizada (`compare`) no construtor, o que permite armazenar tipos além de números e strings. Quando nenhuma função é informada, utiliza o comparador padrão `compareFN`.
+
+Operações disponíveis:
+
+* `insert(value)` — insere um valor na árvore (duplicatas são ignoradas).
+* `remove(value)` — remove um valor da árvore. Em nós com dois filhos, a chave é substituída pelo **predecessor** (maior chave da subárvore esquerda); em nós com apenas o filho direito, pelo **sucessor** (menor chave da subárvore direita).
+* `contains(value)` — verifica se um valor existe na árvore.
+* `min()` — retorna o **nó** com a menor chave (ou `undefined` se a árvore estiver vazia).
+* `max()` — retorna o **nó** com a maior chave (ou `undefined` se a árvore estiver vazia).
+* `getRoot()` — retorna o nó raiz.
+* `preOrder(callback)` — percorre a árvore em **pré-ordem** (raiz, esquerda, direita).
+* `inOrder(callback)` — percorre a árvore em **em-ordem** (esquerda, raiz, direita), visitando as chaves de forma ordenada.
+* `postOrder(callback)` — percorre a árvore em **pós-ordem** (esquerda, direita, raiz).
+* `height()` — retorna a altura da árvore (quantidade de níveis).
+* `size()` — retorna a quantidade de nós.
+* `isEmpty()` — verifica se a árvore está vazia.
+* `clear()` — remove todos os nós da árvore.
+
+#### Complexidade
+
+Considerando uma árvore com `n` nós e altura `h`. Em uma árvore balanceada, `h = O(log n)`; em uma árvore degenerada (por exemplo, valores inseridos já ordenados), `h = O(n)`.
+
+| Operação | Complexidade Média | Complexidade Pior Caso |
+|---|---|---|
+| `insert()` | O(log n) | O(n) |
+| `remove()` | O(log n) | O(n) |
+| `contains()` | O(log n) | O(n) |
+| `min()` | O(log n) | O(n) |
+| `max()` | O(log n) | O(n) |
+| `preOrder()` | O(n) | O(n) |
+| `inOrder()` | O(n) | O(n) |
+| `postOrder()` | O(n) | O(n) |
+| `height()` | O(n) | O(n) |
+| `size()` | O(n) | O(n) |
+| `getRoot()` | O(1) | O(1) |
+| `isEmpty()` | O(1) | O(1) |
+| `clear()` | O(1) | O(1) |
+
+- O pior caso (**O(n)**) ocorre quando a árvore fica desbalanceada e assume o formato de uma lista encadeada. Como a recursão tem profundidade proporcional à altura, árvores muito desbalanceadas também podem estourar a pilha de chamadas. Árvores auto-balanceadas (AVL, rubro-negra) resolvem esse problema e são um próximo passo natural.
+- `height()` e `size()` percorrem todos os nós, por isso são **O(n)**.
+
+---
+
 ## 🛠️ Tecnologias
 
 * JavaScript
@@ -268,7 +315,7 @@ A ideia é expandir o repositório gradualmente com novas estruturas, como:
 * [ ] Priority Queue
 * [x] Hash Table
 * [ ] Tree
-* [ ] Binary Search Tree
+* [x] Binary Search Tree
 * [ ] Heap
 * [ ] Graph
 
@@ -289,6 +336,12 @@ Durante o desenvolvimento das estruturas, também são praticados conceitos como
 * Módulos ES (`import` / `export`)
 * Manipulação de objetos
 * Percurso e busca em estruturas lineares e coleções não ordenadas
+* Recursão e estruturas hierárquicas
+* Árvores binárias de busca e a invariante da BST
+* Percursos em árvore (pré-ordem, em-ordem e pós-ordem)
+* Remoção em árvores (predecessor e sucessor em ordem)
+* Funções de comparação customizadas (`compare`)
+* Impacto do balanceamento na complexidade de árvores
 
 ---
 
