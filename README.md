@@ -293,6 +293,48 @@ Considerando uma árvore com `n` nós e altura `h`. Em uma árvore balanceada, `
 
 ---
 
+### Graph
+
+Um **Graph (Grafo)** é uma estrutura não linear composta por um conjunto de **vértices** (`vertices`) e **arestas** que conectam pares de vértices. Esta implementação utiliza `Map` para a lista de adjacência (`adjList`) e a própria estrutura `Set` do repositório para armazenar os vértices e os vizinhos de cada vértice, suportando grafos **não direcionados** (padrão) e **direcionados** (`isDirected = true`).
+
+Operações disponíveis:
+
+- `getVertices()` — retorna um array com os vértices do grafo.
+- `getAdjList()` — retorna o `Map` com a lista de adjacência.
+- `getNeighbors(v)` — retorna um array com os vizinhos do vértice `v` (ou `[]` se `v` não existir).
+- `addVertex(v)` — adiciona um vértice ao grafo caso ainda não exista.
+- `addEdge(v1, v2)` — adiciona uma aresta entre `v1` e `v2` (criando os vértices se necessário); se não for direcionado, adiciona também a aresta inversa `v2 -> v1`.
+- `removeVertex(v)` — remove o vértice `v`, sua lista de adjacência e todas as arestas incidentes a ele; retorna `true` se removido ou `false` se não existir.
+- `removeEdge(v1, v2)` — remove a aresta entre `v1` e `v2` (e `v2 -> v1` se não for direcionado); retorna `true` se removida ou `false` caso não exista.
+- `hasEdge(v1, v2)` — verifica se existe aresta de `v1` para `v2`.
+- `BFS(start, callback)` — realiza busca em largura (**Breadth-First Search**) a partir de `start` usando `Queue` e `Set`, executando `callback(v)` para cada vértice visitado (retorna `undefined` se `start` não existir).
+- `DFS(start, callback)` — realiza busca em profundidade (**Depth-First Search**) iterativa a partir de `start` usando `Stack` e `Set`, executando `callback(v)` (retorna `undefined` se `start` não existir).
+- `minPath(start, end)` — encontra o caminho mais curto (em número de arestas, para grafos não ponderados) entre `start` e `end` via BFS, retornando um array com o caminho, `null` se não houver caminho ou `undefined` se algum dos vértices não existir.
+
+#### Complexidade
+
+Considerando `V` vértices e `E` arestas no grafo (e custo `O(V)` para `Set.values()` e `Set.size()` nesta implementação):
+
+| Operação | Complexidade |
+|---|---|
+| `getVertices()` | O(V) |
+| `getAdjList()` | O(1) |
+| `getNeighbors()` | O(V) |
+| `addVertex()` | O(V) |
+| `addEdge()` | O(V) |
+| `removeVertex()` | O(V²) |
+| `removeEdge()` | O(V) |
+| `hasEdge()` | O(V) |
+| `BFS()` | O(V² + VE) |
+| `DFS()` | O(V² + VE) |
+| `minPath()` | O(V² + VE) |
+
+- Como a classe `Set` deste repositório implementa `has()`, `add()`, `remove()` e `values()` sobre `Object.values()`, cada consulta/atualização em um `Set` de tamanho até `V` custa **O(V)**.
+- Em `removeVertex(v)`, o laço percorre os `V` vértices e chama `remove(v)` em cada lista de adjacência, resultando em **O(V²)**.
+- Em `BFS()`, `DFS()` e `minPath()`, cada vértice é enfileirado/empilhado no máximo uma vez (`O(V)`) e, para cada vértice, `getNeighbors(v)` percorre até `V` vizinhos verificando `visited.has(neighbor)` (`O(V)`), além das operações internas de `Queue`/`Stack`/`Set`.
+
+---
+
 ## 🛠️ Tecnologias
 
 * JavaScript
@@ -317,7 +359,7 @@ A ideia é expandir o repositório gradualmente com novas estruturas, como:
 * [ ] Tree
 * [x] Binary Search Tree
 * [ ] Heap
-* [ ] Graph
+* [x] Graph
 
 ## 📖 Conceitos estudados
 
@@ -342,7 +384,10 @@ Durante o desenvolvimento das estruturas, também são praticados conceitos como
 * Remoção em árvores (predecessor e sucessor em ordem)
 * Funções de comparação customizadas (`compare`)
 * Impacto do balanceamento na complexidade de árvores
+* Grafos direcionados e não direcionados e lista de adjacência (`Map` + `Set`)
+* Busca em largura (BFS) e busca em profundidade (DFS) iterativa com `Queue` e `Stack`
+* Caminho mínimo em grafos não ponderados com reconstrução via mapa de predecessores
 
 ---
 
-> Repositório desenvolvido para fins de estudo e prática de Estruturas de Dados e Algoritmos.
+> Repositório desenvolvido para fins de estudo e prática de Estruturas de Dados e Algoritmos.\

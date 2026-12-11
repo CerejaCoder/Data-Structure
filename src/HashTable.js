@@ -15,7 +15,7 @@ export class ValuePair{
     }
 }
 
-export class HashTable{
+export default class HashTable{
     constructor(toStrFn = toStringFn){
         this.table = {};
         this.toStrFn = toStrFn;
