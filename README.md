@@ -390,4 +390,4 @@ Durante o desenvolvimento das estruturas, também são praticados conceitos como
 
 ---
 
-> Repositório desenvolvido para fins de estudo e prática de Estruturas de Dados e Algoritmos.\
+> Repositório desenvolvido para fins de estudo e prática de Estruturas de Dados e Algoritmos.
